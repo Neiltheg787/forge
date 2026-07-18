@@ -1,0 +1,15 @@
+.card-spotlight {
+  position: relative;
+  border-radius: 1rem;
+  border: 1px solid var(--echo-border);
+  background: var(--echo-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-spotlight:hover {
+  border-color: rgba(165, 119, 255, 0.3);
+  box-shadow: 0 0 30px rgba(165, 119, 255, 0.08);
+}

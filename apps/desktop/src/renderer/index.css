@@ -1,0 +1,560 @@
+@import "tailwindcss";
+
+/* Ensure agents-ui and all components are scanned for Tailwind classes */
+@source "../components/**/*.{ts,tsx}";
+
+/* Forge Design System - Dual Theme */
+
+/* ── Shared tokens ─────────────────────────────────────── */
+:root {
+  --echo-lavender: #a577ff;
+  --echo-cyan: #21c4dd;
+  --echo-success: #22c55e;
+  --echo-error: #ef4444;
+}
+
+/* ── Dark theme (default) ──────────────────────────────── */
+:root,
+[data-theme="dark"] {
+  --echo-bg: #0a0414;
+  --echo-bg-secondary: #0d0520;
+  --echo-surface: rgba(21, 10, 53, 0.6);
+  --echo-surface-hover: rgba(21, 10, 53, 0.8);
+  --echo-surface-solid: #150a35;
+  --echo-border: rgba(165, 119, 255, 0.15);
+  --echo-border-hover: rgba(165, 119, 255, 0.35);
+  --echo-text: #e8e0f0;
+  --echo-text-secondary: #8b8b9e;
+  --echo-text-dim: #5a5470;
+  --echo-glow: rgba(165, 119, 255, 0.2);
+  --echo-card-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+  --echo-input-bg: rgba(21, 10, 53, 0.5);
+  --echo-input-border: rgba(165, 119, 255, 0.4);
+  --echo-recording-bar-bg: rgba(21, 10, 53, 0.5);
+  --echo-recording-hud-bg: rgba(21, 10, 53, 0.95);
+  --echo-recording-hud-border: rgba(165, 119, 255, 0.35);
+  --echo-scrollbar: rgba(165, 119, 255, 0.2);
+  --echo-scrollbar-hover: rgba(165, 119, 255, 0.4);
+  --echo-danger-text: #ff6b6b;
+}
+
+/* ── Light theme ───────────────────────────────────────── */
+[data-theme="light"] {
+  --echo-bg: #f5f0ff;
+  --echo-bg-secondary: #ede5fc;
+  --echo-surface: rgba(255, 255, 255, 0.75);
+  --echo-surface-hover: rgba(255, 255, 255, 0.9);
+  --echo-surface-solid: #ffffff;
+  --echo-border: rgba(165, 119, 255, 0.18);
+  --echo-border-hover: rgba(165, 119, 255, 0.4);
+  --echo-text: #1a0e36;
+  --echo-text-secondary: #6b5f80;
+  --echo-text-dim: #9b8fb5;
+  --echo-glow: rgba(165, 119, 255, 0.12);
+  --echo-card-shadow: 0 4px 24px rgba(100, 60, 180, 0.08);
+  --echo-input-bg: rgba(255, 255, 255, 0.8);
+  --echo-input-border: rgba(165, 119, 255, 0.3);
+  --echo-recording-bar-bg: rgba(255, 255, 255, 0.6);
+  --echo-recording-hud-bg: rgba(245, 247, 252, 0.98);
+  --echo-recording-hud-border: rgba(165, 119, 255, 0.3);
+  --echo-scrollbar: rgba(165, 119, 255, 0.15);
+  --echo-scrollbar-hover: rgba(165, 119, 255, 0.3);
+  --echo-danger-text: #dc2626;
+}
+
+/* Shadcn/Agents-UI theme (references Forge compatibility vars) */
+:root,
+[data-theme="dark"] {
+  --background: var(--echo-bg);
+  --foreground: var(--echo-text);
+  --muted: var(--echo-surface-solid);
+  --muted-foreground: var(--echo-text-dim);
+  --accent: var(--echo-surface-solid);
+  --accent-foreground: var(--echo-text);
+  --destructive: var(--echo-danger-text);
+  --destructive-foreground: var(--echo-text);
+  --border: var(--echo-border);
+  --input: var(--echo-input-border);
+  --ring: var(--echo-lavender);
+  --primary: var(--echo-lavender);
+  --primary-foreground: #ffffff;
+  --radius: 0.5rem;
+}
+
+[data-theme="light"] {
+  --background: var(--echo-bg);
+  --foreground: var(--echo-text);
+  --muted: var(--echo-surface-solid);
+  --muted-foreground: var(--echo-text-dim);
+  --accent: var(--echo-surface-solid);
+  --accent-foreground: var(--echo-text);
+  --destructive: var(--echo-danger-text);
+  --destructive-foreground: var(--echo-text);
+  --border: var(--echo-border);
+  --input: var(--echo-input-border);
+}
+
+/* Tailwind v4: register theme colors so utilities like bg-background, text-foreground work */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+}
+
+button,
+a,
+[role="button"],
+select,
+label[for],
+summary {
+  cursor: pointer;
+}
+
+body {
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background: var(--echo-bg);
+  color: var(--echo-text);
+  transition:
+    background 0.4s ease,
+    color 0.4s ease;
+}
+
+/* Theme toggle */
+.echo-theme-toggle {
+  cursor: pointer;
+  border-radius: 0.75rem;
+  border: 1px solid var(--echo-border);
+  background: var(--echo-surface);
+  backdrop-filter: blur(8px);
+  padding: 0.5rem;
+  color: var(--echo-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  width: 36px;
+  height: 36px;
+}
+.echo-theme-toggle:hover {
+  background: var(--echo-surface-hover);
+  border-color: var(--echo-border-hover);
+  box-shadow: 0 0 16px var(--echo-glow);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--echo-scrollbar);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--echo-scrollbar-hover);
+}
+
+.echo-card {
+  border-radius: 1rem;
+  border: 1px solid var(--echo-border);
+  background: var(--echo-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--echo-card-shadow);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.echo-card:hover {
+  border-color: var(--echo-border-hover);
+  box-shadow: 0 4px 32px rgba(165, 119, 255, 0.08);
+}
+
+.echo-btn-primary {
+  cursor: pointer;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, #a577ff 0%, #7c3aed 50%, #5b21b6 100%);
+  padding: 0.625rem 1.25rem;
+  font-weight: 600;
+  color: white;
+  border: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 12px rgba(165, 119, 255, 0.3);
+  letter-spacing: 0.01em;
+}
+
+.echo-btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(165, 119, 255, 0.5);
+}
+
+.echo-btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.echo-btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.echo-btn-secondary {
+  cursor: pointer;
+  border-radius: 0.75rem;
+  border: 1px solid var(--echo-border);
+  background: var(--echo-surface);
+  backdrop-filter: blur(8px);
+  padding: 0.625rem 1.25rem;
+  font-weight: 500;
+  color: var(--echo-text);
+  transition: all 0.3s ease;
+}
+
+.echo-btn-secondary:hover {
+  background: var(--echo-surface-hover);
+  border-color: var(--echo-border-hover);
+  box-shadow: 0 0 16px var(--echo-glow);
+}
+
+.echo-btn-secondary-accent {
+  cursor: pointer;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(33, 196, 221, 0.25);
+  background: var(--echo-surface);
+  padding: 0.625rem 1.25rem;
+  font-weight: 500;
+  color: var(--echo-cyan);
+  transition: all 0.3s ease;
+}
+
+.echo-btn-secondary-accent:hover {
+  background: rgba(33, 196, 221, 0.1);
+  border-color: rgba(33, 196, 221, 0.4);
+  box-shadow: 0 0 16px rgba(33, 196, 221, 0.15);
+}
+
+.echo-btn-cyan-lavender {
+  cursor: pointer;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, #21c4dd, #a577ff);
+  padding: 0.625rem 1.25rem;
+  font-weight: 600;
+  color: white;
+  border: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 12px rgba(33, 196, 221, 0.25);
+}
+
+.echo-btn-cyan-lavender:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(33, 196, 221, 0.4);
+}
+
+.echo-btn-danger {
+  cursor: pointer;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  background: rgba(239, 68, 68, 0.08);
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  color: var(--echo-danger-text);
+  transition: all 0.3s ease;
+}
+
+.echo-btn-danger:hover {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.5);
+  box-shadow: 0 0 16px rgba(239, 68, 68, 0.15);
+}
+
+/* Run HUD cancel: stronger visibility (filled danger so icon reads clearly) */
+.echo-run-hud-btn-cancel {
+  cursor: pointer;
+  border: none;
+  border-radius: 0.75rem;
+  background: #ef4444;
+  color: white;
+  padding: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4);
+}
+.echo-run-hud-btn-cancel:hover {
+  background: #dc2626;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.5);
+}
+
+/* Dropdown menu item — secondary accent on icons (not whole item) + scale bigger on hover */
+.echo-dropdown-item {
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+  transform-origin: center;
+}
+.echo-dropdown-item[data-highlighted],
+.echo-dropdown-item:focus,
+.echo-dropdown-item[data-state="open"] {
+  background: var(--echo-surface-hover);
+  transform: scale(1.02);
+}
+.echo-dropdown-item[data-highlighted]:not([data-variant="destructive"]) svg,
+.echo-dropdown-item:focus:not([data-variant="destructive"]) svg,
+.echo-dropdown-item[data-state="open"]:not([data-variant="destructive"]) svg {
+  stroke: var(--echo-cyan);
+}
+.echo-dropdown-item[data-variant="destructive"][data-highlighted],
+.echo-dropdown-item[data-variant="destructive"]:focus {
+  transform: scale(1);
+}
+
+.echo-icon-gradient {
+  stroke: var(--echo-cyan);
+}
+
+/* Workflow row play icon: matches three-dots hover (bg-accent + glow), no secondary stroke */
+
+.echo-recording-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(165, 119, 255, 0.25);
+  background: var(--echo-recording-bar-bg);
+  backdrop-filter: blur(8px);
+  flex-wrap: wrap;
+}
+
+.echo-recording-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--echo-error);
+  animation: echo-pulse 1.2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.echo-recording-dot.paused {
+  animation: none;
+  opacity: 0.4;
+}
+
+/* Recording HUD secondary buttons - theme-aware */
+.echo-recording-hud-btn-secondary {
+  border-color: var(--echo-border);
+  background: var(--echo-surface);
+  color: var(--echo-text);
+}
+.echo-recording-hud-btn-secondary:hover {
+  background: var(--echo-surface-hover);
+  border-color: var(--echo-border-hover);
+}
+
+/* Run HUD: single Primary → Secondary gradient (DESIGN_SYSTEM: Cyan to Lavender) — same for both Pause and Play */
+.echo-run-hud-btn-gradient {
+  border: none;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, #21c4dd 0%, #a577ff 100%);
+  color: white;
+  box-shadow: 0 2px 12px rgba(33, 196, 221, 0.25);
+  transition: all 0.3s ease;
+}
+.echo-run-hud-btn-gradient:hover {
+  box-shadow: 0 4px 20px rgba(165, 119, 255, 0.35);
+}
+
+@keyframes echo-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes run-logs-placeholder-pulse {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes echo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Original haze: thin border frame around the edges of the screen (laptop-style) */
+.echo-run-haze {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  background: transparent;
+  box-shadow:
+    inset 0 0 0 24px rgba(165, 119, 255, 0.15),
+    inset 0 0 0 20px rgba(165, 119, 255, 0.25),
+    inset 0 0 0 16px rgba(165, 119, 255, 0.35),
+    inset 0 0 0 12px rgba(165, 119, 255, 0.45),
+    inset 0 0 0 8px rgba(165, 119, 255, 0.3),
+    inset 0 0 0 4px rgba(165, 119, 255, 0.15);
+}
+
+/* Content sits on top of the border haze, pointer-events enabled */
+.echo-run-haze-content {
+  position: fixed;
+  inset: 0;
+  z-index: 101;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  pointer-events: auto;
+}
+
+.echo-run-haze-spinner {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid rgba(165, 119, 255, 0.3);
+  border-top-color: #e8d5ff;
+  animation: echo-spin 0.8s linear infinite;
+}
+
+.echo-run-haze-label {
+  color: #150a35;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-align: center;
+}
+
+/* Forge Voice modal orb animations */
+@keyframes echo-voice-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+}
+@keyframes echo-voice-pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* HUD grab handle: drag region with cursor feedback */
+.echo-hud-grab-handle {
+  -webkit-app-region: drag;
+  app-region: drag;
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* HUD controls: no-drag so buttons are clickable */
+.echo-hud-no-drag {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+
+/* Forge: device select dropdown must appear above modal (z-index 9999) */
+body[data-echo-prism-open] [data-slot="select-content"] {
+  z-index: 10000 !important;
+}
+
+/* Forge: mic/camera device select - white background (no transparent), gradient hover like shadcn dropdown */
+body[data-echo-prism-open] [data-slot="select-content"] {
+  background: white !important;
+  border-color: var(--echo-border) !important;
+}
+body[data-echo-prism-open] [data-slot="select-item"] {
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  transform-origin: center;
+}
+body[data-echo-prism-open] [data-slot="select-item"][data-highlighted],
+body[data-echo-prism-open] [data-slot="select-item"]:focus {
+  background: linear-gradient(135deg, rgba(33, 196, 221, 0.1), rgba(165, 119, 255, 0.1)) !important;
+  transform: scale(1.02);
+}
+body[data-echo-prism-open] [data-slot="select-item"][data-highlighted] svg,
+body[data-echo-prism-open] [data-slot="select-item"]:focus svg {
+  stroke: var(--echo-cyan);
+}
+
+/* Forge control bar: white/surface bg + secondary accent icons when active */
+[data-echo-prism] button[data-state="on"] {
+  background: var(--echo-surface-solid) !important;
+  border-color: var(--echo-border) !important;
+}
+[data-echo-prism] button[data-state="on"] svg {
+  stroke: var(--echo-cyan);
+}
+
+/* Forge send button: white/surface bg + solid accent icon (gradient causes thin strokes like SendHorizontal center line to disappear) */
+[data-echo-prism] button.self-end:not(:disabled) {
+  background: var(--echo-surface-solid) !important;
+  border: 1px solid var(--echo-border) !important;
+}
+[data-echo-prism] button.self-end:not(:disabled):hover {
+  background: var(--echo-surface-hover) !important;
+}
+[data-echo-prism] button.self-end:not(:disabled) svg {
+  stroke: var(--echo-lavender);
+}
